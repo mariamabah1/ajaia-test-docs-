@@ -41,7 +41,7 @@ db.exec(`
 `);
 
 const seedUsers = [
-  { id: 'nene', name: 'Nene Bah', email: 'nene@ajaia.demo', initials: 'NB' },
+  { id: 'mariama', name: 'Mariama Bah', email: 'mariama@ajaia.demo', initials: 'MB' },
   { id: 'maya', name: 'Maya Johnson', email: 'maya@ajaia.demo', initials: 'MJ' },
   { id: 'alex', name: 'Alex Chen', email: 'alex@ajaia.demo', initials: 'AC' }
 ];
