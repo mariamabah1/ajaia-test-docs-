@@ -8,7 +8,7 @@ Use the deployed application for the final recording. Keep the video unlisted an
 
 ## 0:30–1:30 — Create and edit
 
-- Sign in as Nene Bah.
+- Sign in as Mariama Bah.
 - Open the welcome document.
 - Rename it.
 - Demonstrate bold, italic, underline, a heading, and a list.
