@@ -51,7 +51,7 @@ if (db.prepare('SELECT COUNT(*) AS count FROM documents').get().count === 0) {
   const now = new Date().toISOString();
   const id = crypto.randomUUID();
   db.prepare('INSERT INTO documents (id,title,content,owner_id,created_at,updated_at) VALUES (?,?,?,?,?,?)')
-    .run(id, 'Welcome to Ajaia Docs', '<h1>Make space for good ideas.</h1><p>Welcome to your collaborative workspace. Create a document, shape your thinking, and bring teammates into the work.</p><h2>What you can do</h2><ul><li>Write and format documents with a simple rich-text editor.</li><li>Import existing notes from a <strong>.txt</strong> or <strong>.md</strong> file.</li><li>Share a document with a teammate as an editor or viewer.</li></ul><p>Your changes are saved automatically as you work.</p>', 'nene', now, now);
+    .run(id, 'Welcome to Ajaia Docs', '<h1>Make space for good ideas.</h1><p>Welcome to your collaborative workspace. Create a document, shape your thinking, and bring teammates into the work.</p><h2>What you can do</h2><ul><li>Write and format documents with a simple rich-text editor.</li><li>Import existing notes from a <strong>.txt</strong> or <strong>.md</strong> file.</li><li>Share a document with a teammate as an editor or viewer.</li></ul><p>Your changes are saved automatically as you work.</p>', 'mariama', now, now);
   db.prepare('INSERT INTO shares (document_id,user_id,role,created_at) VALUES (?,?,?,?)').run(id, 'maya', 'editor', now);
 }
 
