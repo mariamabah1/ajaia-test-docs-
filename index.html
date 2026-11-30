@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <meta name="description" content="A focused workspace for writing and sharing team documents." />
+  <title>Ajaia Docs · Your team's workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-card">
+      <div class="brand-mark large">a<span>.</span></div>
+      <p class="eyebrow">AJAIA WORKSPACE</p>
+      <h1>Good work starts<br>with a shared page.</h1>
+      <p class="muted login-copy">Choose a demo account to explore the document editor and sharing workflow.</p>
+      <label class="field-label" for="account-select">Continue as</label>
+      <select id="account-select" class="select-input"></select>
+      <button id="login-button" class="button primary full">Open workspace <span>↗</span></button>
+      <p class="fine-print">Demo environment · No password required</p>
+    </div>
+    <div class="login-aside"><div class="aside-orbit orbit-one"></div><div class="aside-orbit orbit-two"></div><div class="aside-note"><span class="note-dot"></span> A calmer place to think together <strong>Ideas, in good company.</strong></div></div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="Ajaia Docs home"><span class="brand-mark">a<span>.</span></span><span class="brand-name">ajaia<span>docs</span></span></a>
+        <button id="collapse-sidebar" class="icon-button collapse-button" aria-label="Collapse sidebar" title="Collapse sidebar">☰</button>
+      </div>
+      <button id="new-document" class="button new-doc-button"><span class="plus">＋</span> New document <kbd>N</kbd></button>
+      <div class="nav-section">
+        <p class="nav-heading">WORKSPACE</p>
+        <button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span> All documents <span id="all-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-filter="owned"><span class="nav-icon">◧</span> My documents</button>
+        <button class="nav-item" data-filter="shared"><span class="nav-icon">♧</span> Shared with me</button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-head"><p class="nav-heading">RECENT</p><button id="refresh-docs" class="tiny-icon" title="Refresh">↻</button></div>
+      <div id="recent-list" class="recent-list"></div>
+      <div class="sidebar-bottom">
+        <div class="storage-card"><div class="storage-icon">✦</div><div><strong>A little less busywork.</strong><span>Keep your team's thinking in one place.</span></div></div>
+        <button id="profile-button" class="profile-button"><span id="profile-avatar" class="avatar">NB</span><span class="profile-copy"><strong id="profile-name">Nene Bah</strong><small id="profile-email">nene@ajaia.demo</small></span><span class="profile-menu">⌄</span></button>
+        <div id="profile-menu" class="profile-menu-popover hidden"><p class="menu-label">SWITCH DEMO ACCOUNT</p><div id="switch-users"></div><button id="sign-out" class="menu-action">Sign out</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">All documents</strong></div>
+        <div class="topbar-actions"><div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search documents" aria-label="Search documents"><kbd>⌘ K</kbd></div><button id="help-button" class="icon-button help-button" title="About Ajaia Docs">?</button><span id="top-avatar" class="avatar small-avatar">NB</span></div>
+      </header>
+
+      <section id="dashboard-view" class="dashboard-view">
+        <div class="dashboard-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="greeting">Good evening, Nene<span>.</span></h1><p class="muted">A clear space for the work that matters.</p></div><div class="dashboard-cta"><button id="import-open" class="button secondary import-open">↑ Import</button><button id="dashboard-new" class="button primary">＋ Create document</button></div></div>
+        <div class="welcome-banner"><div class="welcome-copy"><span class="banner-kicker">THOUGHTS TOGETHER</span><h2>Make room for<br><em>good ideas.</em></h2><p>Write it down. Bring someone in. Make it happen.</p></div><div class="banner-art" aria-hidden="true"><div class="art-paper paper-back"></div><div class="art-paper paper-front"><i></i><i></i><i></i><b></b></div><div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div><div class="art-orb"></div></div></div>
+        <div class="section-toolbar"><div class="section-title"><h2 id="list-title">Your documents</h2><span id="document-count" class="count-pill">0</span></div><div class="view-actions"><span id="filter-label" class="muted small-text">Recently updated</span><button id="sort-button" class="sort-button">↕ <span>Last edited</span></button></div></div>
+        <div id="document-grid" class="document-grid"></div>
+        <div id="empty-state" class="empty-state hidden"><div class="empty-illustration"><span>✎</span><i></i></div><h3>Nothing on this page yet</h3><p>Create a document or switch views to find what you're looking for.</p><button class="button primary" id="empty-create">Create your first document</button></div>
+      </section>
+
+      <section id="editor-view" class="editor-view hidden">
+        <div class="editor-topline"><button id="back-to-dashboard" class="back-button">← <span>All documents</span></button><div class="save-status"><span id="save-dot" class="save-dot"></span><span id="save-label">All changes saved</span></div><div class="editor-actions"><button id="share-button" class="button secondary share-button">♧ <span>Share</span></button><button id="more-button" class="icon-button">···</button><div id="more-menu" class="more-menu hidden"><button id="delete-document" class="menu-action danger">Delete document</button></div></div></div>
+        <div class="editor-workspace"><div class="document-meta"><div class="title-line"><input id="document-title" class="document-title" maxlength="120" value="Untitled document" aria-label="Document title"><span id="role-chip" class="role-chip">Owner</span></div><div class="document-subtitle"><span id="owner-label">Owned by you</span><span>·</span><span id="updated-label">Just now</span><span id="shared-indicator" class="shared-indicator hidden">· Shared</span></div></div>
+          <div class="format-toolbar" role="toolbar" aria-label="Text formatting"><div class="toolbar-group"><button data-command="bold" class="tool-button" title="Bold (Ctrl+B)"><b>B</b></button><button data-command="italic" class="tool-button" title="Italic (Ctrl+I)"><i>I</i></button><button data-command="underline" class="tool-button" title="Underline (Ctrl+U)"><u>U</u></button></div><span class="toolbar-divider"></span><div class="toolbar-group"><select id="block-format" class="format-select" aria-label="Text style"><option value="p">Normal text</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select></div><span class="toolbar-divider"></span><div class="toolbar-group"><button data-command="insertUnorderedList" class="tool-button list-tool" title="Bulleted list">☷</button><button data-command="insertOrderedList" class="tool-button list-tool" title="Numbered list">≡</button></div><span class="toolbar-divider"></span><div class="toolbar-group"><button id="clear-format" class="tool-button clear-tool" title="Clear formatting">Tx</button></div><div class="toolbar-spacer"></div><span class="toolbar-hint">Changes save automatically</span></div>
+          <article id="editor" class="document-canvas" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document content"><p>Start writing something wonderful...</p></article>
+          <div class="editor-footer"><span>⌘ Enter <span>·</span> New paragraph</span><span id="word-count">0 words</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-heading"><div class="modal-card share-modal"><div class="modal-header"><div><p class="eyebrow">COLLABORATION</p><h2 id="share-heading">Share document</h2><p class="muted">Invite a teammate to work on this with you.</p></div><button class="modal-close" data-close="share-modal" aria-label="Close">×</button></div><form id="share-form"><label class="field-label" for="share-email">Add people</label><div class="invite-row"><input id="share-email" class="text-input" type="email" placeholder="name@ajaia.demo" required><select id="share-role" class="select-input role-select"><option value="editor">Editor</option><option value="viewer">Viewer</option></select><button class="button primary invite-button" type="submit">Invite</button></div><p class="field-hint">Use one of the seeded demo accounts to test sharing.</p></form><div class="people-heading"><strong>People with access</strong><span id="people-count">0 people</span></div><div id="people-list" class="people-list"></div><div class="modal-footer"><span>🔒 Only invited people can access this document.</span><button class="button secondary" data-close="share-modal">Done</button></div></div></div>
+
+  <div id="import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-heading"><div class="modal-card import-modal"><div class="modal-header"><div><p class="eyebrow">BRING YOUR NOTES</p><h2 id="import-heading">Import a document</h2><p class="muted">Turn an existing text file into an editable document.</p></div><button class="modal-close" data-close="import-modal" aria-label="Close">×</button></div><label id="drop-zone" class="drop-zone"><input id="file-input" type="file" accept=".txt,.md,text/plain,text/markdown"><span class="upload-icon">↑</span><strong>Drop a file here, or <u>browse</u></strong><small>Supported formats: .txt and .md · Maximum 1 MB</small><span id="selected-file" class="selected-file"></span></label><div class="modal-footer"><span>Files are imported as new documents.</span><button id="import-button" class="button primary" disabled>Import file</button></div></div></div>
+
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-heading"><div class="modal-card help-modal"><div class="modal-header"><div><p class="eyebrow">A QUICK INTRODUCTION</p><h2 id="help-heading">A focused space for shared work.</h2></div><button class="modal-close" data-close="help-modal">×</button></div><div class="help-points"><p><b>Write</b><span>Create a document and use the formatting toolbar to structure your ideas.</span></p><p><b>Import</b><span>Bring in a .txt or .md file and continue editing in the browser.</span></p><p><b>Share</b><span>Invite a teammate as an editor or viewer. Switch demo accounts from your profile to test access.</span></p><p><b>Autosave</b><span>Edits are persisted to the workspace database as you work.</span></p></div><div class="modal-footer"><span>Built for the Ajaia engineering exercise.</span><button class="button primary" data-close="help-modal">Got it</button></div></div></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
