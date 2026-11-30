@@ -48,7 +48,7 @@ There are no passwords in this exercise build. Select an account from the sign-i
 
 | Name | Email | Intended test |
 |---|---|---|
-| Nene Bah | `nene@ajaia.demo` | Document owner; starts with a welcome document |
+| Mariama Bah | `mariama@ajaia.demo` | Document owner; starts with a welcome document |
 | Maya Johnson | `maya@ajaia.demo` | Seeded editor on the welcome document |
 | Alex Chen | `alex@ajaia.demo` | Can be invited as editor or viewer |
 
